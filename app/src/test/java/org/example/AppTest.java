@@ -6,9 +6,32 @@ package org.example;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.List;
+
 class AppTest {
     @Test void appHasAGreeting() {
         App classUnderTest = new App();
         assertNotNull(classUnderTest.getGreeting(), "app should have a greeting");
+    }
+
+    @Test void testZipEqualLengthLists() {
+        var list1 = List.of(1, 3, 5);
+        var list2 = List.of(2, 4, 6);
+        var expected = List.of(1, 2, 3, 4, 5, 6);
+        assertEquals(expected, App.zip(list1, list2));
+    }
+
+    @Test void testZipFirstListLonger() {
+        var list1 = List.of("A", "B", "C", "D");
+        var list2 = List.of("1", "2");
+        var expected = List.of("A", "1", "B", "2", "C", "D");
+        assertEquals(expected, App.zip(list1, list2));
+    }
+
+    @Test void testZipSecondListLonger() {
+        var list1 = List.of("X", "Y");
+        var list2 = List.of("7", "8", "9", "10");
+        var expected = List.of("X", "7", "Y", "8", "9", "10");
+        assertEquals(expected, App.zip(list1, list2));
     }
 }
